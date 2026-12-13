@@ -1,0 +1,18 @@
+name: Kubernetes Lab 11
+on:
+  push:
+    branches: [lab11-kubernetes]
+    paths: ['lab11/**', '.github/workflows/lab11-kubernetes.yml']
+permissions:
+  contents: read
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          install_only: true
+      - name: Kubernetes exercises
+        run: bash lab11/verify.sh
